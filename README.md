@@ -13,4 +13,4 @@ The full text is not in this repository. The sample is licensed CC BY-NC-ND 4.0 
 
 This is a personal study. It is not an official publication of The Church of Jesus Christ of Latter-day Saints, and it is neither sponsored nor endorsed by it.
 
-Corrections and permissions: sohocs509@gmail.com
+Corrections and permissions: hello@ttmhj.com
