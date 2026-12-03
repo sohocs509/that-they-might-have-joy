@@ -48,9 +48,8 @@ def main():
     # The landing page.
     blurb = (site / "cover-blurb.md").read_text()
     strap = (site / "cover-strap.md").read_text().strip()
-    form = (f'<form class="signup" method="post" action="{html.escape(signup)}">'
-            '<label for="email">Email</label> <input id="email" name="email" type="email" required autocomplete="email" /> '
-            '<button class="button primary" type="submit">Send me the weekly items</button></form>') if signup else \
+    form = (f'<p><a class="button primary" href="{html.escape(signup)}">Get the weekly items by email</a></p>'
+            '<p class="free">One confirmation email, then the weekly items. Unsubscribe any time.</p>') if signup else \
            '<p class="free">The weekly newsletter starts soon.</p>'
     buybtn = (f'<a class="button" href="{html.escape(buy)}">Buy the book</a>' if buy else
               '<span class="button disabled" aria-disabled="true">Book: coming soon</span>')
