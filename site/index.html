@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{TITLE}}: {{SUBTITLE}}</title>
+  <meta name="description" content="A study of joy as the purpose of existence, worked through the scriptures as axioms, theorems and corollaries. Weekly axioms and theorems by email; the full book in print." />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{SUBTITLE}}" />
+  <meta property="og:image" content="cover.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing">
+<header class="hero">
+  <img class="cover" src="cover.jpg" width="640" height="989"
+       alt="Book cover: {{TITLE}}, with Jacob Jordaens's painting Suffer the Little Children to Come unto Me" />
+  <div class="intro">
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
+    <p class="byline">Conceived, collected and edited by {{AUTHOR}}</p>
+    <blockquote class="strap">{{STRAP}}</blockquote>
+    <p class="actions" id="download">
+      <a class="button primary" href="sample.html">Read the sample</a>
+      {{BUY}}
+    </p>
+    <div class="newsletter">
+      <h2>A few axioms a week</h2>
+      <p>Each week, two or three axioms or theorems from the book, with the verses they rest on.</p>
+      {{SIGNUP}}
+    </div>
+  </div>
+</header>
+
+<main class="landing-main">
+  <section class="blurb">
+    {{BLURB}}
+  </section>
+
+  <section class="details">
+    <h2>About this book</h2>
+    <dl>
+      <dt>Sharing</dt>
+      <dd>The sample is licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>:
+        share it whole and unchanged, with credit. Quoted material stays under its owners' terms.
+        <a href="{{REPO}}/blob/main/LICENSE.md">Full terms</a>.</dd>
+      <dt>Corrections and permission</dt>
+      <dd>Write to the editor at <a href="mailto:sohocs509@gmail.com">sohocs509@gmail.com</a>.</dd>
+      <dt>Checked</dt>
+      <dd>Greek and Hebrew words are checked against an interlinear, and English scripture against the text.
+        The book logs every check, correction and what could not be verified.</dd>
+      <dt>Made with AI assistance</dt>
+      <dd>The editor wrote the preface. The rest of the prose was drafted by an AI assistant (Claude, by Anthropic) under
+        the editor's direction. The editor chose and arranged the texts and made the final judgment on every item. See the book's Acknowledgments.</dd>
+      <dt>Cover</dt>
+      <dd>Jacob Jordaens, <em>Suffer the Little Children to Come unto Me</em> (c. 1615–16), Saint Louis Art Museum. Public domain.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>This is a personal study. It is not an official publication of The Church of Jesus Christ of Latter-day Saints,
+    and it is neither sponsored nor endorsed by it.</p>
+  <p>© 2026 {{AUTHOR}} · <a href="sample.html">Sample</a></p>
+</footer>
+</body>
+</html>
