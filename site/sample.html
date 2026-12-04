@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sample: {{TITLE}}</title>
   <meta name="description" content="The opening of That They Might Have Joy: the preface, how to read the book, and the first section of chapter 1." />
@@ -12,11 +14,13 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
 <body class="reader">
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="home" href="index.html">{{TITLE}}</a>
   <a href="index.html#download">Get the book</a>
 </header>
-<main>
+<main id="main">
+  <h1 class="page-title">Sample: {{TITLE}}</h1>
   {{BODY}}
   <hr />
   <p><em>This is the opening of the book. The full text, with the proofs, counter-texts and scripture index, is in print.</em>

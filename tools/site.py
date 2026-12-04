@@ -4,6 +4,7 @@
 """Build the book's website into build/site/ (published by GitHub Pages from the public repository).
 
   index.html    the landing page: cover, blurb, newsletter sign-up, buy link, license and contact
+  404.html      page-not-found page
   privacy/      what the site and the email list collect
   sample.html   the free sample (site/sample.md): preface, introduction, first sections of chapter 1
 
@@ -52,6 +53,11 @@ def main():
         priv = priv.replace("{{" + k + "}}", v)
     (OUT / "privacy").mkdir()
     (OUT / "privacy" / "index.html").write_text(priv)
+
+    nf = (site / "404.html").read_text()
+    for k, v in {"TITLE": html.escape(title), "AUTHOR": html.escape(author)}.items():
+        nf = nf.replace("{{" + k + "}}", v)
+    (OUT / "404.html").write_text(nf)
 
     # The landing page.
     blurb = (site / "cover-blurb.md").read_text()

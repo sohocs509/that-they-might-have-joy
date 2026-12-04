@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{TITLE}}: {{SUBTITLE}}</title>
   <meta name="description" content="A study of joy as the purpose of existence, worked through the scriptures as axioms, theorems and corollaries. Weekly axioms and theorems by email; the full book in print." />
@@ -12,12 +14,20 @@
   <meta property="og:url" content="https://ttmhj.com/" />
   <meta property="og:image" content="https://ttmhj.com/cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Book","name":"That They Might Have Joy",
+   "alternateName":"Axioms, Theorems and Corollaries of Joy from the Scriptures",
+   "author":{"@type":"Person","name":"David Brown"},"url":"https://ttmhj.com/",
+   "image":"https://ttmhj.com/cover.jpg","inLanguage":"en","bookEdition":"Third edition, 2026",
+   "description":"A study of joy as the purpose of existence, worked through the scriptures as axioms, theorems and corollaries."}
+  </script>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
 <body class="landing">
+<a class="skip" href="#main">Skip to content</a>
 <header class="hero">
   <img class="cover" src="cover.jpg" width="640" height="989"
        alt="Book cover: {{TITLE}}, with Jacob Jordaens's painting Suffer the Little Children to Come unto Me" />
@@ -38,7 +48,7 @@
   </div>
 </header>
 
-<main class="landing-main">
+<main id="main" class="landing-main">
   <section class="blurb">
     {{BLURB}}
   </section>

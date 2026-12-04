@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy: {{TITLE}}</title>
   <meta name="description" content="What this website and its weekly email list collect, why, who handles it, and how to be removed." />
@@ -12,11 +14,12 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 </head>
 <body class="reader">
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="home" href="../">{{TITLE}}</a>
   <a href="../#download">Home</a>
 </header>
-<main>
+<main id="main">
   <h1>Privacy</h1>
   <p><em>Last updated December 4, 2026.</em></p>
   <p>This site is run by {{AUTHOR}}. It is a small personal project, and this page says plainly what it does with your information.</p>
@@ -49,6 +52,9 @@
 
   <h2>Your choices</h2>
   <p>You can ask to see, correct or delete what the list holds about you, and you can withdraw consent at any time, by writing to <a href="mailto:hello@ttmhj.com">hello@ttmhj.com</a>. I answer within 30 days. If you live in the EU, UK, California or another place with privacy law, you have the rights that law gives you. The same address handles those requests.</p>
+
+  <h2>Who to contact</h2>
+  <p>{{AUTHOR}}, <a href="mailto:hello@ttmhj.com">hello@ttmhj.com</a>. My postal address is in the footer of every email the list sends.</p>
 
   <h2>Children</h2>
   <p>The list is not aimed at children under 13, and I do not knowingly collect their information. Write to me and I will delete it.</p>
