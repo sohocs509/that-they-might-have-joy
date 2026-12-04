@@ -35,7 +35,7 @@ def main():
     site = ROOT / "site"
     title, subtitle, author = conf("TITLE"), conf("SUBTITLE"), conf("AUTHOR")
     signup, buy = conf("SIGNUP_URL"), conf("BUY_URL")
-    for f in ("style.css", "cover.jpg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"):
+    for f in ("style.css", "cover.jpg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "robots.txt", "sitemap.xml"):
         shutil.copy(site / f, OUT / f)
     (OUT / ".nojekyll").write_text("")
 
