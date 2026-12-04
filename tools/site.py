@@ -4,6 +4,7 @@
 """Build the book's website into build/site/ (published by GitHub Pages from the public repository).
 
   index.html    the landing page: cover, blurb, newsletter sign-up, buy link, license and contact
+  privacy/      what the site and the email list collect
   sample.html   the free sample (site/sample.md): preface, introduction, first sections of chapter 1
 
 The full text is not on the website. Settings come from site/site.conf (public copy) or book.conf
@@ -34,7 +35,7 @@ def main():
     site = ROOT / "site"
     title, subtitle, author = conf("TITLE"), conf("SUBTITLE"), conf("AUTHOR")
     signup, buy = conf("SIGNUP_URL"), conf("BUY_URL")
-    for f in ("style.css", "cover.jpg"):
+    for f in ("style.css", "cover.jpg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"):
         shutil.copy(site / f, OUT / f)
     (OUT / ".nojekyll").write_text("")
 
@@ -45,11 +46,18 @@ def main():
         sample = sample.replace("{{" + k + "}}", v)
     (OUT / "sample.html").write_text(sample)
 
+    # The privacy page.
+    priv = (site / "privacy.html").read_text()
+    for k, v in {"TITLE": html.escape(title), "AUTHOR": html.escape(author)}.items():
+        priv = priv.replace("{{" + k + "}}", v)
+    (OUT / "privacy").mkdir()
+    (OUT / "privacy" / "index.html").write_text(priv)
+
     # The landing page.
     blurb = (site / "cover-blurb.md").read_text()
     strap = (site / "cover-strap.md").read_text().strip()
     form = (f'<p><a class="button primary" href="{html.escape(signup)}">Get the weekly items by email</a></p>'
-            '<p class="free">One confirmation email, then the weekly items. Unsubscribe any time.</p>') if signup else \
+            '<p class="free">One confirmation email, then the weekly items. Unsubscribe any time. <a href="privacy/">Privacy</a>.</p>') if signup else \
            '<p class="free">The weekly newsletter starts soon.</p>'
     buybtn = (f'<a class="button" href="{html.escape(buy)}">Buy the book</a>' if buy else
               '<span class="button disabled" aria-disabled="true">Book: coming soon</span>')
