@@ -22,7 +22,7 @@
 </header>
 <main id="main">
   <h1>Privacy</h1>
-  <p><em>Last updated December 6, 2026.</em></p>
+  <p><em>Last updated December 8, 2026.</em></p>
   <p>This site is run by {{AUTHOR}}. It is a small personal project, and this page says plainly what it does with your information.</p>
 
   <h2>This website (ttmhj.com)</h2>
@@ -51,7 +51,18 @@
     <li>The sign-up form uses a self-hosted proof-of-work check (ALTCHA) to block bots. It uses no third-party CAPTCHA and sets no cookies.</li>
   </ul>
 
+  <h2>How the email travels</h2>
+  <p>Email is not end-to-end encrypted. Parts of the trip are protected, and parts are not:</p>
+  <ul>
+    <li><strong>Signing up:</strong> the sign-up page uses HTTPS, so your address is encrypted between your browser and my proxy. The proxy reaches the list server over an encrypted private network link.</li>
+    <li><strong>Sending:</strong> the list server hands each message to Maileroo over an encrypted connection (TLS) that checks Maileroo's certificate.</li>
+    <li><strong>Delivery:</strong> Maileroo passes the message to your email provider over an encrypted connection when your provider supports one, as most large email providers do. If a provider does not, the message travels as plain text, and anyone who can watch the network along the way could read it. I cannot control which your provider uses.</li>
+    <li><strong>On the servers:</strong> that encryption only protects a message while it moves between servers. Each server stores it in a form it can read. Your address is stored readable on my list server, whose disk is not encrypted (its backups are). Maileroo keeps what it needs under its own policy, and your copy sits in your mailbox at your provider.</li>
+  </ul>
+  <p>The weekly email holds nothing private: it is the same kind of material this site publishes.</p>
+
   <h2>Mail sent to hello@ttmhj.com</h2>
+  <p>Mail you send me makes the same kind of trip: Maileroo receives it and forwards it to my mailbox, and it is stored readable along the way. Please don't send anything by email that you would not want the people who run those servers to be able to read.</p>
   <p>If you write to me, I read your message and keep it as long as needed to answer it. I do not add you to the list because you wrote.</p>
 
   <h2>Your choices</h2>
