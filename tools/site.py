@@ -35,7 +35,7 @@ def main():
     OUT.mkdir(parents=True)
     site = ROOT / "site"
     title, subtitle, author = conf("TITLE"), conf("SUBTITLE"), conf("AUTHOR")
-    signup, buy = conf("SIGNUP_URL"), conf("BUY_URL")
+    signup, buy, notify = conf("SIGNUP_URL"), conf("BUY_URL"), conf("NOTIFY_URL")
     for f in ("a.js", "style.css", "cover.jpg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "robots.txt", "sitemap.xml"):
         shutil.copy(site / f, OUT / f)
     (OUT / ".nojekyll").write_text("")
@@ -66,6 +66,7 @@ def main():
             '<p class="free">One confirmation email, then the weekly items. Unsubscribe any time. <a href="privacy/">Privacy</a>.</p>') if signup else \
            '<p class="free">The weekly newsletter starts soon.</p>'
     buybtn = (f'<a class="button" href="{html.escape(buy)}">Buy the book</a>' if buy else
+              f'<a class="button" href="{html.escape(notify)}">Tell me when the book is ready</a>' if notify else
               '<span class="button disabled" aria-disabled="true">Book: coming soon</span>')
     page = (site / "index.html").read_text()
     for k, v in {"TITLE": html.escape(title), "SUBTITLE": html.escape(subtitle), "AUTHOR": html.escape(author),
