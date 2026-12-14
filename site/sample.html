@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sample: {{TITLE}}</title>
-  <meta name="description" content="The opening of That They Might Have Joy: the preface, how to read the book, and the first section of chapter 1." />
+  <meta name="description" content="A free sample of That They Might Have Joy: the preface and how to read the book, then the whole of chapter 1." />
   <link rel="canonical" href="https://ttmhj.com/sample.html" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
@@ -21,11 +21,24 @@
   <a href="index.html#download">Get the book</a>
 </header>
 <main id="main">
-  <h1 class="page-title">Sample: {{TITLE}}</h1>
-  {{BODY}}
-  <hr />
-  <p><em>This is the opening of the book. The full text, with the proofs, counter-texts and scripture index, is in print.</em>
-    <a href="index.html#download">Get the book or the weekly newsletter</a>.</p>
+  <header class="opener">
+    <img class="thumb" src="cover.jpg" width="640" height="989" alt="" />
+    <p class="eyebrow">Free sample · Page 1 of 2</p>
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
+  </header>
+  <ol class="steps">
+    <li class="here" aria-current="page"><span>Page 1</span> Preface and how to read the book</li>
+    <li><a href="chapter-1.html"><span>Page 2</span> Chapter 1: The Nature of God: Love</a></li>
+  </ol>
+  <div class="prose front">
+{{BODY}}
+  </div>
+  <a class="next" href="chapter-1.html">
+    <span class="eyebrow">Next · Chapter 1</span>
+    <strong>The Nature of God: Love</strong>
+    <em>The whole chapter: the Greek and Hebrew words, the axioms, and the theorems with their proofs.</em>
+  </a>
 </main>
 <footer class="foot">© 2026 David Brown · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> · <a href="privacy/">Privacy</a></footer>
 </body>

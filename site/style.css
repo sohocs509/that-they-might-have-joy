@@ -82,3 +82,65 @@ th { background: rgba(201,164,92,.12); }
 .skip { position: absolute; left: -999px; top: 0; background: var(--gold); color: var(--ground); padding: .6rem 1rem; z-index: 10; }
 .skip:focus { left: 0; }
 .page-title { font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* ---- The two-page sample ---- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 .5rem; }
+[id] { scroll-margin-top: 4rem; }
+:lang(he) { font-size: 1.12em; }
+
+.opener { text-align: center; margin: .5rem 0 1.8rem; }
+.opener .thumb { width: 8.5rem; height: auto; border-radius: 2px; box-shadow: 0 .6rem 1.4rem rgba(0,0,0,.35); margin-bottom: 1.3rem; }
+.reader main .opener h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); margin: 0 0 .3rem; }
+.opener .subtitle { font-style: italic; color: var(--muted); margin: 0; }
+
+.steps { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .7rem; }
+.steps li { border: 1px solid var(--rule); border-radius: 6px; font-size: .98rem; line-height: 1.4; }
+.steps li.here { border-color: var(--gold); background: rgba(201,164,92,.12); padding: .8rem 1rem; }
+.steps a { display: block; padding: .8rem 1rem; color: var(--ink); text-decoration: none; height: 100%; }
+.steps a:hover { background: rgba(201,164,92,.1); }
+.steps span { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+
+.reader .front h2 { text-align: center; margin: 3rem 0 1.4rem; font-size: 1.55rem; }
+.reader .front h2::after { content: ""; display: block; width: 3rem; margin: .7rem auto 0; border-top: 2px solid var(--gold); }
+.front h2 + p::first-letter { float: left; font-size: 3.3em; line-height: .85; padding: .08em .1em 0 0; color: var(--accent); }
+
+.next { display: block; margin: 3rem 0 1rem; padding: 1.5rem 1.6rem; border-radius: 8px; background: var(--ground); color: var(--cream); text-decoration: none; }
+.next .eyebrow, .next strong, .next em { display: block; }
+.next .eyebrow { color: var(--gold); }
+.next strong { font-size: 1.5rem; line-height: 1.3; }
+.next strong::after { content: " →"; color: var(--gold); }
+.next em { font-size: .95rem; opacity: .85; margin-top: .4rem; }
+
+.chapter-head { text-align: center; padding: 1rem 0 1.5rem; border-bottom: 2px solid var(--gold); }
+.reader main .chapter-head h1 { font-size: clamp(2rem, 7vw, 2.8rem); margin: 0 0 1.2rem; }
+.epigraph { margin: 0; }
+.epigraph blockquote { border: 0; padding: 0; margin: 0; font-size: 1.3rem; font-style: italic; }
+.epigraph figcaption { font-size: .85rem; letter-spacing: .08em; color: var(--muted); margin-top: .4rem; }
+
+.contents { margin: 1.8rem 0 0; font-size: .98rem; }
+.reader main .contents h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+.contents ol { columns: 15rem; margin: 0; padding-left: 1.3rem; }
+.contents li { padding: .2rem 0; break-inside: avoid; }
+
+.reader .prose h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+.reader .front h2 { border-bottom: 0; }
+.prose hr { border: 0; margin: 0; }
+
+.id { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .08em; color: var(--accent); overflow-wrap: anywhere; margin-bottom: .25rem; }
+.axiom { margin: 1.3rem 0; padding: 1rem 1.2rem; border-left: 4px solid var(--gold); background: rgba(201,164,92,.11); border-radius: 0 6px 6px 0; }
+.axiom p, .axiom ul { margin: .25rem 0; }
+.axiom > p:not(:first-child), .axiom ul { font-size: .98rem; }
+.theorem { margin: 1.8rem 0; padding: 1.2rem 1.3rem .6rem; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 6px; }
+.reader main .theorem h3 { margin: 0 0 .7rem; }
+.proof { margin: 1rem 0; padding: .1rem 0 .1rem 1rem; border-left: 1px solid var(--rule); }
+.proof ol { padding-left: 1.3rem; }
+.proof li { margin: .35rem 0; }
+.corollary { margin: 1.2rem 0; padding-top: .8rem; border-top: 1px dashed var(--rule); }
+.corollary p { margin: .25rem 0; }
+
+.cta { margin: 3rem 0 0; padding: 1.8rem 1.5rem; border-radius: 8px; background: var(--ground); color: var(--cream); text-align: center; }
+.reader main .cta h2 { margin: 0 0 .6rem; }
+.cta .actions { justify-content: center; }
+.cta a:not(.button) { color: var(--gold); }

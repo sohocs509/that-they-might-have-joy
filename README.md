@@ -5,7 +5,7 @@
 A study of joy as the purpose of existence, worked through the scriptures the way a geometry text works a proposition: scripture supplies the axioms, arguments from them are theorems, and every step can be checked.
 
 - **Website:** https://sohocs509.github.io/that-they-might-have-joy/
-- **Sample:** the preface, the introduction and the opening sections of the first chapter are on the website and in `site/sample.md`.
+- **Sample:** the preface, the introduction and the whole first chapter are on the website, and in `site/sample.md` and `site/chapter-1.md`.
 - **Weekly newsletter:** two or three axioms or theorems a week, with the verses they rest on. Sign up on the website.
 - **The book:** sold in print. The link is on the website.
 
