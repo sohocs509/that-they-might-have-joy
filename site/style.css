@@ -38,6 +38,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0; }
 .button.primary:hover { background: #d8b678; }
 .free { font-size: .9rem; opacity: .8; margin: .4rem 0 0; }
 .hero .free a { color: var(--gold); }
+.free.share a { text-decoration: underline; }
 .landing-main { max-width: var(--measure); margin: 0 auto; padding: 3rem 1.5rem 1rem; }
 .landing-main section { margin-bottom: 3rem; }
 .landing-main h2 { font-size: 1.4rem; border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }

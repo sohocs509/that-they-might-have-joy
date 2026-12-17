@@ -12,7 +12,7 @@
 The full text is not on the website. Settings come from site/site.conf (public copy) or book.conf
 (private source). Needs python3 and pandoc 3.1 or later. Run from anywhere: python3 tools/site.py
 """
-import html, pathlib, re, shutil, subprocess, sys
+import html, pathlib, re, shutil, subprocess, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "site"
@@ -74,8 +74,16 @@ def main():
     # The landing page.
     blurb = (site / "cover-blurb.md").read_text()
     strap = (site / "cover-strap.md").read_text().strip()
+    # "Send to a friend": a mailto: link, so the visitor's own mail app opens with the message ready.
+    # Nothing is sent to us and no address is collected; the visitor chooses who gets it.
+    share_subject = "A few axioms a week, from That They Might Have Joy"
+    share_body = ("I thought you might like this. It is a free weekly email: two or three axioms from the book "
+                  "That They Might Have Joy, each with the verses it rests on.\n\n"
+                  "Read a free sample or sign up here:\nhttps://ttmhj.com/\n")
+    share = "mailto:?" + urllib.parse.urlencode({"subject": share_subject, "body": share_body}, quote_via=urllib.parse.quote)
     form = (f'<p><a class="button primary" href="{html.escape(signup)}">Get the weekly items by email</a></p>'
-            '<p class="free">One confirmation email, then the weekly items. Unsubscribe any time. <a href="privacy/">Privacy</a>.</p>') if signup else \
+            '<p class="free">One confirmation email, then the weekly items. Unsubscribe any time. <a href="privacy/">Privacy</a>.</p>'
+            f'<p class="free share"><a href="{html.escape(share)}">Send to a friend</a> (opens an email in your own mail app; we never see who you write to)</p>') if signup else \
            '<p class="free">The weekly newsletter starts soon.</p>'
     buybtn = (f'<a class="button" href="{html.escape(buy)}">Buy the book</a>' if buy else
               f'<a class="button" href="{html.escape(notify)}">Tell me when the book is ready</a>' if notify else
